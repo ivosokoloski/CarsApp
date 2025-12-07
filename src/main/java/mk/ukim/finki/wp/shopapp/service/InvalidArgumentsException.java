@@ -1,4 +1,4 @@
 package mk.ukim.finki.wp.shopapp.service;
 
-public class InvalidArgumentsException {
+public class InvalidArgumentsException extends Throwable {
 }

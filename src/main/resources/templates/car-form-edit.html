@@ -1,10 +1,150 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
   <meta charset="UTF-8">
-  <title>$Title$</title>
+  <title>Edit Car</title>
+  <style>
+    body { font-family: Arial,serif; background: #f3f4f6; margin: 0; padding: 0; }
+    .container {
+      width: 90%; max-width: 600px; margin: 40px auto; background: white;
+      padding: 30px; border-radius: 14px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    h1 { text-align: center; margin-bottom: 25px; }
+    .form-group { margin-bottom: 18px; }
+    label { display: block; font-weight: bold; margin-bottom: 6px; }
+    input, select { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 8px; }
+    button { width: 100%; padding: 12px; background: #4a6cf7; color: white; border: none;
+      border-radius: 10px; font-size: 18px; cursor: pointer; }
+    button:hover { background: #3b59d4; }
+    a { display: block; text-align: center; margin-top: 15px; }
+  </style>
 </head>
 <body>
-$END$
+
+<div class="container">
+  <h1>Edit Car</h1>
+
+  <form method="post" th:action="@{/Cars/edit/{id}(id=${car.id})}">
+
+    <!-- BRAND -->
+    <div class="form-group">
+      <label>Brand</label>
+      <select name="brand" id="brandSelect" required>
+        <option disabled selected>Select brand</option>
+        <!-- JS ќе ги додаде само уникатните брендови -->
+      </select>
+    </div>
+
+    <!-- MODEL -->
+    <div class="form-group">
+      <label>Model</label>
+      <select name="modelName" id="modelSelect" required>
+        <option disabled selected>Select model</option>
+      </select>
+    </div>
+
+    <!-- BODY TYPE -->
+    <div class="form-group">
+      <label>Body Type</label>
+      <select name="bodyType" id="bodyTypeSelect" required>
+        <option disabled selected>Select body type</option>
+      </select>
+    </div>
+
+    <!-- YEAR -->
+    <div class="form-group">
+      <label>Year (string)</label>
+      <input type="text" name="year" required th:value="${car.year}" placeholder="2020 / 2018 / 2023">
+    </div>
+
+    <!-- PRICE -->
+    <div class="form-group">
+      <label>Price (€)</label>
+      <input type="number" name="price" step="0.01" required th:value="${car.price}">
+    </div>
+
+    <button type="submit">Save Changes</button>
+    <a href="/Cars">Back to list</a>
+  </form>
+</div>
+
+<script th:inline="javascript">
+  const carModels = /*[[${brands}]]*/ []; // сите CarModel објекти
+
+  const brandSelect = document.getElementById('brandSelect');
+  const modelSelect = document.getElementById('modelSelect');
+  const bodyTypeSelect = document.getElementById('bodyTypeSelect');
+
+  const currentBrand = /*[[${car.brand}]]*/ '';
+  const currentModel = /*[[${car.carModel}]]*/ '';
+  const currentBody = /*[[${car.bodyType}]]*/ '';
+
+  // ===== 0) Пополнување на уникатни брендови =====
+  const uniqueBrands = [...new Set(carModels.map(c => c.brand))];
+  uniqueBrands.forEach(b => {
+    const opt = document.createElement('option');
+    opt.value = b;
+    opt.text = b;
+    if(b === currentBrand) opt.selected = true;
+    brandSelect.appendChild(opt);
+  });
+
+  // ===== 1) Пополнување на модели =====
+  function populateModels(brand, selectedModel) {
+    modelSelect.innerHTML = '<option disabled selected>Select model</option>';
+    bodyTypeSelect.innerHTML = '<option disabled selected>Select body type</option>';
+
+    const models = [...new Set(
+            carModels
+                    .filter(m => m.brand === brand)
+                    .map(m => m.carModel)
+    )];
+
+    models.forEach(m => {
+      const opt = document.createElement('option');
+      opt.value = m;
+      opt.text = m;
+      if(m === selectedModel) opt.selected = true;
+      modelSelect.appendChild(opt);
+    });
+  }
+
+  // ===== 2) Пополнување на body types =====
+  function populateBodyTypes(brand, model, selectedBody) {
+    bodyTypeSelect.innerHTML = '<option disabled selected>Select body type</option>';
+
+    const bodyTypes = [...new Set(
+            carModels
+                    .filter(m => m.brand === brand && m.carModel === model)
+                    .map(m => m.bodyType)
+    )];
+
+    bodyTypes.forEach(bt => {
+      const opt = document.createElement('option');
+      opt.value = bt;
+      opt.text = bt;
+      if(bt === selectedBody) opt.selected = true;
+      bodyTypeSelect.appendChild(opt);
+    });
+  }
+
+  // ===== 3) Иницијално пополнување при load =====
+  document.addEventListener('DOMContentLoaded', function() {
+    populateModels(currentBrand, currentModel);
+    populateBodyTypes(currentBrand, currentModel, currentBody);
+  });
+
+  // ===== 4) Динамичко филтрирање при промена на бренд =====
+  brandSelect.addEventListener('change', function () {
+    populateModels(this.value, '');
+  });
+
+  // ===== 5) Динамичко филтрирање при промена на модел =====
+  modelSelect.addEventListener('change', function () {
+    populateBodyTypes(brandSelect.value, this.value, '');
+  });
+</script>
+
 </body>
 </html>

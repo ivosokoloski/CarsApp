@@ -1,10 +1,91 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
   <meta charset="UTF-8">
-  <title>$Title$</title>
+  <title>Cars List</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f5f7fb; margin: 0; padding: 0; }
+    .container { width: 90%; max-width: 1000px; margin: 40px auto; padding: 20px; }
+    h1 { text-align: center; margin-bottom: 20px; }
+    .filter { margin-bottom: 20px; }
+    .car-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
+    .car-card { background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+    .car-card h2 { margin: 0 0 10px 0; font-size: 20px; }
+    .car-card p { margin: 5px 0; }
+    .btn { padding: 8px 12px; background: #4a6cf7; color: white; border-radius: 8px; border: none; cursor: pointer; text-align: center; font-weight: bold; }
+    .btn:hover { background: #3b59d4; }
+    form.inline { display: inline; }
+  </style>
 </head>
 <body>
-$END$
+<div class="container">
+
+  <h1>Cars List</h1>
+
+  <!-- Add Car Button -->
+  <a href="/Cars/add" class="btn" style="margin-bottom:20px; display:inline-block;">Add Car</a>
+
+  <!-- Filter Form -->
+  <div class="filter">
+    <form th:action="@{/Cars}" method="get">
+
+      <!-- Brand -->
+      <label for="brand">Brand:</label>
+      <select name="brand" id="brand">
+        <option value="" th:selected="${selectedBrand == null}">ALL</option>
+        <option th:each="b : ${brands}" th:value="${b}" th:text="${b}" th:selected="${b == selectedBrand}"></option>
+      </select>
+
+      <!-- Model -->
+      <label for="carModel">Model:</label>
+      <select name="carModel" id="carModel">
+        <option value="" th:selected="${selectedModel == null}">ALL</option>
+        <option th:each="m : ${models}" th:value="${m}" th:text="${m}" th:selected="${m == selectedModel}"></option>
+      </select>
+
+      <!-- Body Type -->
+      <label for="bodyType">Body Type:</label>
+      <select name="bodyType" id="bodyType">
+        <option value="" th:selected="${selectedBodyType == null}">ALL</option>
+        <option th:each="b : ${bodyTypes}" th:value="${b}" th:text="${b}" th:selected="${b == selectedBodyType}"></option>
+      </select>
+
+      <!-- Year -->
+      <label for="year">Year:</label>
+      <select name="year" id="year">
+        <option value="" th:selected="${selectedYear == null}">ALL</option>
+        <option th:each="y : ${years}" th:value="${y}" th:text="${y}" th:selected="${y == selectedYear}"></option>
+      </select>
+
+      <!-- Price -->
+      <label for="price">Max Price:</label>
+      <input type="number" name="price" id="price" step="0.01" th:value="${selectedPrice}"/>
+
+      <button type="submit" class="btn">Filter</button>
+    </form>
+  </div>
+
+  <!-- Error Message -->
+  <div th:if="${error}" style="color:red;">
+    <p th:text="${error}"></p>
+  </div>
+
+  <div class="car-grid">
+    <div class="car-card" th:each="c : ${cars}">
+      <h2 th:text="${c.brand} + ' ' + ${c.carModel}"></h2>
+      <p><strong>Body Type:</strong> <span th:text="${c.bodyType}"></span></p>
+      <p><strong>Year:</strong> <span th:text="${c.year}"></span></p>
+      <p><strong>Price:</strong> $<span th:text="${c.price}"></span></p>
+
+      <div class="card-actions">
+        <a th:href="@{'/Cars/edit/' + ${c.id}}" class="btn">Edit</a>
+        <form th:action="@{'/Cars/delete/' + ${c.id}}" method="post" class="inline">
+          <button type="submit" class="btn">Delete</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+</div>
 </body>
 </html>

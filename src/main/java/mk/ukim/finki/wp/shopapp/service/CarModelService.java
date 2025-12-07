@@ -8,17 +8,10 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 
 @Service
-public class CarModelService {
 
-    private final CarModelRepository repository;
-
-    public CarModelService(CarModelRepository repository) {
-        this.repository = repository;
-    }
-
-    public List<CarModel> getAllModels() { return repository.findAll(); }
-
-    public List<CarModel> getModelsByBrand(String brand) { return repository.findByBrand(brand); }
-
-    public CarModel getModelByName(String carModel) { return repository.findByCarModel(carModel); }
+public interface CarModelService {
+    List<CarModel> findAll();
+    List<CarModel> findByBrand(String brand);
+    CarModel save(String brand, String model, String bodyType);
+    void initData();
 }
