@@ -1,6 +1,7 @@
 package mk.ukim.finki.wp.shopapp.repository;
 
 
+import mk.ukim.finki.wp.shopapp.model.Car;
 import mk.ukim.finki.wp.shopapp.model.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
@@ -18,6 +19,7 @@ public interface UserRepository extends JpaRepository<User, String> {
     Optional<User> findByUsernameIgnoreCase(@Param("username") String username);
 
     Optional<User> findByUsernameAndPassword(String username, String password);
+
 
 }
 

@@ -65,7 +65,6 @@
       <!-- Price -->
       <label for="price">Max Price:</label>
       <input type="number" name="price" id="price" step="0.01" th:value="${selectedPrice}"/>
-
       <button type="submit" class="btn">Filter</button>
     </form>
   </div>
@@ -81,11 +80,13 @@
       <p><strong>Body Type:</strong> <span th:text="${c.bodyType}"></span></p>
       <p><strong>Year:</strong> <span th:text="${c.year}"></span></p>
       <p><strong>Price:</strong> $<span th:text="${c.price}"></span></p>
+      <p th:if="${c.user != null}" th:text="'Added by: ' + ${c.user.username}"></p>
+      <p th:if="${c.user == null}">No user</p>
 
       <div class="card-actions">
         <a th:href="@{'/Cars/edit/' + ${c.id}}"  sec:authorize="hasRole('ADMIN')" class="btn">Edit</a>
         <form th:action="@{'/Cars/delete/' + ${c.id}}" method="post" class="inline">
-          <button type="submit" class="btn">Delete</button>
+          <button type="submit" sec:authorize="hasRole('ADMIN')" class="btn">Delete</button>
         </form>
         <form th:action="@{'/liked-cars/add-likedCar/' + ${c.id}}" method="post" class="inline" style="margin-left:5px;">
           <button type="submit" class="btn" style="background:#ff4081;">❤ Like</button>

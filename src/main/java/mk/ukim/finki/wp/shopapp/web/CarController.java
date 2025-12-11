@@ -1,12 +1,18 @@
 package mk.ukim.finki.wp.shopapp.web;
 
+import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import mk.ukim.finki.wp.shopapp.model.Car;
 import mk.ukim.finki.wp.shopapp.model.CarModel;
+import mk.ukim.finki.wp.shopapp.model.User;
 import mk.ukim.finki.wp.shopapp.repository.CarRepository;
+import mk.ukim.finki.wp.shopapp.repository.UserRepository;
 import mk.ukim.finki.wp.shopapp.service.CarModelService;
 import mk.ukim.finki.wp.shopapp.service.CarModelServiceImpl;
 import mk.ukim.finki.wp.shopapp.service.CarService;
+import mk.ukim.finki.wp.shopapp.service.UserService;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -19,11 +25,15 @@ public class CarController {
     private final CarService carService;
     private final CarModelService carModelService;
     private final CarRepository carRepository;
+    private final UserService userService;
+    private final UserRepository userRepository;
 
-    public CarController(CarService carService, CarModelService carModelService, CarRepository carRepository) {
+    public CarController(CarService carService, CarModelService carModelService, CarRepository carRepository, UserService userService, UserRepository userRepository) {
         this.carService = carService;
         this.carModelService = carModelService;
         this.carRepository = carRepository;
+        this.userService = userService;
+        this.userRepository = userRepository;
     }
     @GetMapping
     public String listCars(
@@ -47,7 +57,6 @@ public class CarController {
 
 
         List<Car> cars = carService.filterCars(brand, carModel, bodyType, price, year);
-
 
         model.addAttribute("cars", cars);
         model.addAttribute("selectedBrand", brand);
@@ -77,15 +86,20 @@ public class CarController {
                           @RequestParam("modelName") String modelName ,
                           @RequestParam String bodyType,
                           @RequestParam String year,
-                          @RequestParam Double price) {
+                          @RequestParam Double price, HttpServletRequest req) {
 
         Car car = new Car();
+        String username = req.getRemoteUser();
+        User user = userService.findByUsername(username);
         car.setBrand(brand);
         car.setCarModel(modelName);
         car.setBodyType(bodyType);
         car.setYear(year);
         car.setPrice(price);
+        car.setUser(user);
         carRepository.save(car);
+        user.addCar(car);
+        userRepository.save(user);
         return "redirect:/Cars";
     }
 

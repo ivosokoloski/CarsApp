@@ -19,6 +19,8 @@ public class Car {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+    @ManyToOne
+    private User user;
 
     public Car(String brand, String carModel, String bodyType, Double price, String year) {
         this.brand = brand;
@@ -53,8 +55,9 @@ public class Car {
         this.price = price;
     }
 
-
-
+    public void setUser(User user) {
+        this.user = user;
+    }
 
     public void setYear(String year) {
         this.year = year;
@@ -62,6 +65,10 @@ public class Car {
 
     public void setId(Long id) {
         this.id = id;
+    }
+
+    public User getUser() {
+        return user;
     }
 
     public String getBrand() {

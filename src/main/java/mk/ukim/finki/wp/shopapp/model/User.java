@@ -7,8 +7,10 @@ import lombok.NoArgsConstructor;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
+import java.util.List;
 
 @Data
 @AllArgsConstructor
@@ -21,7 +23,8 @@ public class User implements UserDetails {
     private String password;
     private String name;
     private String surname;
-
+    @OneToMany(mappedBy = "user")
+    private List<Car> cars = new ArrayList<>();
 
     private boolean isAccountNonExpired = true;
     private boolean isAccountNonLocked = true;
@@ -39,6 +42,11 @@ public class User implements UserDetails {
         this.surname = surname;
         this.role = role;
     }
+
+    public List<Car> getCars() {
+        return cars;
+    }
+
 
     public String getUsername() {
         return username;
@@ -83,6 +91,10 @@ public class User implements UserDetails {
     @Override
     public boolean isEnabled() {
         return isEnabled;
+    }
+    public void addCar(Car car) {
+        this.cars.add(car);
+        car.setUser(this);
     }
 
 }
