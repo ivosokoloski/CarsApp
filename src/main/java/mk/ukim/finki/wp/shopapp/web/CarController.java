@@ -60,7 +60,7 @@ public class CarController {
         model.addAttribute("brands", carService.listAllBrands());
         model.addAttribute("models", carService.listAllModels());
         model.addAttribute("bodyTypes", carService.listAllBodyTypes());
-        model.addAttribute("years", carService.listAllYears());
+        model.addAttribute("years", carService.listAllYears().stream().sorted());
 
         return "cars-list";
     }

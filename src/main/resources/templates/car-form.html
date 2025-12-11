@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <title>Add Car</title>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
+        integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+
   <style>
     body {
       font-family: Arial,serif; background: #f3f4f6; margin: 0; padding: 0;
@@ -27,6 +30,7 @@
   </style>
 </head>
 <body>
+<header th:replace="fragments/header"></header>
 
 <div class="container">
   <h1>Add New Car</h1>
@@ -133,5 +137,7 @@
     if(bodyTypes.length === 1) bodyTypeSelect.value = bodyTypes[0];
   });
 </script>
+<footer th:replace="fragments/footer"></footer>
+
 </body>
 </html>

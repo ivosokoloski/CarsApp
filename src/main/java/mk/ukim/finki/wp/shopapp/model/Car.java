@@ -2,7 +2,9 @@ package mk.ukim.finki.wp.shopapp.model;
 
 import jakarta.persistence.*;
 import lombok.Data;
+import lombok.Getter;
 
+@Getter
 @Data
 @Entity
 @Table(name = "cars")

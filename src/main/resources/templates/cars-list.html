@@ -1,8 +1,11 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.w3.org/1999/xhtml">
 <head>
   <meta charset="UTF-8">
   <title>Cars List</title>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
+        integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+
   <style>
     body { font-family: Arial, sans-serif; background: #f5f7fb; margin: 0; padding: 0; }
     .container { width: 90%; max-width: 1000px; margin: 40px auto; padding: 20px; }
@@ -18,6 +21,8 @@
   </style>
 </head>
 <body>
+<header th:replace="fragments/header"></header>
+
 <div class="container">
 
   <h1>Cars List</h1>
@@ -78,14 +83,20 @@
       <p><strong>Price:</strong> $<span th:text="${c.price}"></span></p>
 
       <div class="card-actions">
-        <a th:href="@{'/Cars/edit/' + ${c.id}}" class="btn">Edit</a>
+        <a th:href="@{'/Cars/edit/' + ${c.id}}"  sec:authorize="hasRole('ADMIN')" class="btn">Edit</a>
         <form th:action="@{'/Cars/delete/' + ${c.id}}" method="post" class="inline">
           <button type="submit" class="btn">Delete</button>
         </form>
+        <form th:action="@{'/liked-cars/add-likedCar/' + ${c.id}}" method="post" class="inline" style="margin-left:5px;">
+          <button type="submit" class="btn" style="background:#ff4081;">❤ Like</button>
+        </form>
       </div>
+
     </div>
   </div>
 
 </div>
+<footer th:replace="fragments/footer"></footer>
+
 </body>
 </html>
