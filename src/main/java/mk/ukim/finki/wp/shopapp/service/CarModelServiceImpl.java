@@ -47,6 +47,7 @@ public class CarModelServiceImpl implements CarModelService {
             repo.save(new CarModel("BMW", "M5", "Sedan"));
 
 // MERCEDES
+            repo.save(new CarModel("MERCEDES", "A_CLASS", "Sedan"));
             repo.save(new CarModel("MERCEDES", "C_CLASS", "Sedan"));
             repo.save(new CarModel("MERCEDES", "E_CLASS", "Sedan"));
             repo.save(new CarModel("MERCEDES", "S_CLASS", "Sedan"));

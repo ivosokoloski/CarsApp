@@ -12,9 +12,8 @@ import java.util.Collections;
 
 @Data
 @AllArgsConstructor
-@NoArgsConstructor
 @Entity
-@Table(name = "user")
+@Table(name = "app_user")
 public class User implements UserDetails {
 
     @Id
@@ -31,7 +30,8 @@ public class User implements UserDetails {
 
     @Enumerated(value = EnumType.STRING)
     private Role role;
-
+    public User() {
+    }
     public User(String username, String password, String name, String surname, Role role) {
         this.username = username;
         this.password = password;

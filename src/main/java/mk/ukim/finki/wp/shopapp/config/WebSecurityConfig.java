@@ -49,7 +49,7 @@ public class WebSecurityConfig {
                         .loginPage("/login")
                         .permitAll()
                         .failureUrl("/login?error=BadCredentials")
-                        .defaultSuccessUrl("/products", true)
+                        .defaultSuccessUrl("/Cars", true)
                 )
                 .logout((logout) -> logout
                         .logoutUrl("/logout")

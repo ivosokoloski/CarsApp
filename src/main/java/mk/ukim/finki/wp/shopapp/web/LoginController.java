@@ -36,7 +36,7 @@ public class LoginController {
         try {
             user = this.authService.login(username, password);
             req.getSession().setAttribute("user", user);
-            return "redirect:/products";
+            return "redirect:/Cars";
         } catch (RuntimeException e) {
             model.addAttribute("error", e.getMessage());
             model.addAttribute("bodyContent", "login");
