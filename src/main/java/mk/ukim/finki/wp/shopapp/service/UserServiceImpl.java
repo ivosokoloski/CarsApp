@@ -1,6 +1,6 @@
 package mk.ukim.finki.wp.shopapp.service;
 
-import mk.ukim.finki.wp.shopapp.model.Role;
+import mk.ukim.finki.wp.shopapp.model.enums.Role;
 import mk.ukim.finki.wp.shopapp.model.User;
 import mk.ukim.finki.wp.shopapp.repository.UserRepository;
 import org.springframework.security.core.userdetails.UserDetails;

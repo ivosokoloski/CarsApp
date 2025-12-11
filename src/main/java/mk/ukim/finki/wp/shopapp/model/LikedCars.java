@@ -3,7 +3,7 @@ package mk.ukim.finki.wp.shopapp.model;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
-import lombok.NoArgsConstructor;
+import mk.ukim.finki.wp.shopapp.model.enums.LikedCarsStatus;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;

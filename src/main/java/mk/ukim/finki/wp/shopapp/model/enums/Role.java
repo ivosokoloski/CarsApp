@@ -1,4 +1,4 @@
-package mk.ukim.finki.wp.shopapp.model;
+package mk.ukim.finki.wp.shopapp.model.enums;
 
 import org.springframework.security.core.GrantedAuthority;
 

@@ -1,7 +1,6 @@
 package mk.ukim.finki.wp.shopapp.web;
 
-import lombok.AllArgsConstructor;
-import mk.ukim.finki.wp.shopapp.model.Role;
+import mk.ukim.finki.wp.shopapp.model.enums.Role;
 import mk.ukim.finki.wp.shopapp.service.InvalidArgumentsException;
 import mk.ukim.finki.wp.shopapp.service.PasswordsDoNotMatchException;
 import mk.ukim.finki.wp.shopapp.service.UserService;
