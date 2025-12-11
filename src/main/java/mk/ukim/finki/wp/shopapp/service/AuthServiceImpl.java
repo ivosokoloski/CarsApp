@@ -2,6 +2,7 @@ package mk.ukim.finki.wp.shopapp.service;
 
 import mk.ukim.finki.wp.shopapp.model.User;
 import mk.ukim.finki.wp.shopapp.repository.UserRepository;
+import mk.ukim.finki.wp.shopapp.service.exceptions.InvalidArgumentsException;
 import org.springframework.stereotype.Service;
 
 @Service

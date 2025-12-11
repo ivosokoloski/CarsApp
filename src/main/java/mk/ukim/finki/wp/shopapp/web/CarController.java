@@ -106,7 +106,6 @@ public class CarController {
     @GetMapping("/edit/{id}")
     public String showEditForm(@PathVariable Long id, Model model) {
         Car car = carService.findById(id);
-
         model.addAttribute("car", car);
         model.addAttribute("brands", carModelService.findAll());
         model.addAttribute("models", carModelService.findByBrand(car.getBrand()).stream().distinct());
@@ -139,5 +138,12 @@ public class CarController {
     public String deleteCar(@PathVariable Long id) {
         carService.delete(id);
         return "redirect:/Cars";
+    }
+    @GetMapping("/car/{id}")
+    public String showCarDetails(@PathVariable Long id, Model model) {
+        Car car = carService.findById(id);
+        model.addAttribute("car", car);
+
+        return "car-details";
     }
 }

@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <title>Liked Cars</title>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
+        integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+
   <style>
     body {
       font-family: Arial, sans-serif;
@@ -46,7 +49,7 @@
     tr:hover {
       background: #f1f7ff;
     }
-    .back-btn {
+    .btn {
       display: inline-block;
       padding: 10px 18px;
       margin-top: 20px;
@@ -56,9 +59,10 @@
       text-decoration: none;
       font-weight: bold;
     }
-    .back-btn:hover {
+    .btn:hover {
       background: #0056b3;
     }
+
     .empty-msg {
       text-align: center;
       color: #777;
@@ -68,6 +72,8 @@
   </style>
 </head>
 <body>
+<header th:replace="fragments/header"></header>
+
 <header>
   <h1>WEB PROGRAMMING SHOP</h1>
   <h3>All Liked Cars</h3>
@@ -93,6 +99,7 @@
         <td th:text="${car.year}"></td>
         <td th:text="${car.price} + ' €'"></td>
         <td>
+          <a th:href="@{'/Cars/car/' + ${car.id}}" class="btn">View</a>
           <form th:action="@{'/liked-cars/remove/' + ${car.id}}" method="post">
             <button class="btn-delete" type="submit">Remove</button>
           </form>
@@ -106,7 +113,8 @@
     Немате додадено омилени автомобили.
   </div>
 
-  <a href="/Cars" class="back-btn">⟵ Назад</a>
+  <header th:replace="fragments/footer"></header>
+
 </div>
 </body>
 </html>

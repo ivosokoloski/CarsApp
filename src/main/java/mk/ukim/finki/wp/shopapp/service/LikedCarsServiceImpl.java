@@ -45,6 +45,7 @@ public class LikedCarsServiceImpl implements LikedCarsService {
                 });
     }
 
+
     @Override
     public LikedCars addCarToLikedCars(String username, Long productId) {
         LikedCars likedCars = this.getActiveLikedCars(username);
@@ -67,6 +68,14 @@ public class LikedCarsServiceImpl implements LikedCarsService {
 
         likedCars.getCars().remove(car);
         likedCarsRepository.save(likedCars);
+    }
+
+    @Override
+    public boolean isCarLikedByUser(String username, Long id) {
+        LikedCars liked = likedCarsRepository.findByUserUsername(username);
+        return liked.getCars()
+                .stream()
+                .anyMatch(c -> c.getId().equals(id));
     }
 
 

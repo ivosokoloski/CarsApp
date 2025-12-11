@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:sec="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
+          integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+
+    <style>
+        body { font-family: Arial, sans-serif; background: #f5f7fb; margin: 0; padding: 0; }
+        .container { width: 90%; max-width: 1000px; margin: 40px auto; padding: 20px; }
+        h1 { text-align: center; margin-bottom: 20px; }
+        .filter { margin-bottom: 20px; }
+        .car-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
+        .car-card { background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .car-card h2 { margin: 0 0 10px 0; font-size: 20px; }
+        .car-card p { margin: 5px 0; }
+        .btn { padding: 8px 12px; background: #4a6cf7; color: white; border-radius: 8px; border: none; cursor: pointer; text-align: center; font-weight: bold; }
+        .btn:hover { background: #3b59d4; }
+        form.inline { display: inline; }
+    </style>
+</head>
+<body>
+<header th:replace="fragments/header"></header>
+<h1>My Cars</h1>
+<div class="car-grid">
+    <div class="car-card" th:each="c : ${cars}">
+        <h2 th:text="${c.brand} + ' ' + ${c.carModel}"></h2>
+        <p><strong>Body Type:</strong> <span th:text="${c.bodyType}"></span></p>
+        <p><strong>Year:</strong> <span th:text="${c.year}"></span></p>
+        <p><strong>Price:</strong> $<span th:text="${c.price}"></span></p>
+        <p th:if="${c.user != null}" th:text="'Added by: ' + ${c.user.username}"></p>
+        <p th:if="${c.user == null}">No user</p>
+
+        <div class="card-actions">
+            <a th:href="@{'/Cars/car/' + ${c.id}}" class="btn">View</a>
+            <a th:href="@{'/Cars/edit/' + ${c.id}}" class="btn">Edit</a>
+            <form th:action="@{'/Cars/delete/' + ${c.id}}" method="post" class="inline">
+                <button type="submit"  class="btn">Delete</button>
+            </form>
+            <form th:action="@{'/liked-cars/add-likedCar/' + ${c.id}}" method="post" class="inline" style="margin-left:5px;">
+                <button type="submit" class="btn" style="background:#ff4081;">❤ Like</button>
+            </form>
+        </div>
+
+    </div>
+</div>
+<header th:replace="fragments/footer"></header>
+</body>
+</html>

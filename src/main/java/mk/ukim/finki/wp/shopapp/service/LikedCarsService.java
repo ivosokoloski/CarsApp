@@ -10,10 +10,11 @@ public interface LikedCarsService {
     List<Car> listAllCarsInLikedCars(Long cartId);
 
     LikedCars getActiveLikedCars(String username);
-
     LikedCars addCarToLikedCars(String username, Long productId);
 
     void removeCarFromLikedCars(String username, Long id);
+
+    boolean isCarLikedByUser(String username, Long id);
 }
 
 

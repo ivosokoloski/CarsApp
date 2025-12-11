@@ -38,7 +38,9 @@ public class LikedCarsController {
     public String addLikedCar(@PathVariable Long id, HttpServletRequest req) {
         try {
             String username = req.getRemoteUser();
-            this.likedCarsService.addCarToLikedCars(username, id);
+            if (!likedCarsService.isCarLikedByUser(username, id)) {
+                likedCarsService.addCarToLikedCars(username, id);
+            }
             return "redirect:/liked-cars";
         } catch (RuntimeException exception) {
             return "redirect:/liked-cars?error=" + exception.getMessage();

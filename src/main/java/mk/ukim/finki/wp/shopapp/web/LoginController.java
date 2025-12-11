@@ -3,7 +3,7 @@ package mk.ukim.finki.wp.shopapp.web;
 import jakarta.servlet.http.HttpServletRequest;
 import mk.ukim.finki.wp.shopapp.model.User;
 import mk.ukim.finki.wp.shopapp.service.AuthService;
-import mk.ukim.finki.wp.shopapp.service.InvalidArgumentsException;
+import mk.ukim.finki.wp.shopapp.service.exceptions.InvalidArgumentsException;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;

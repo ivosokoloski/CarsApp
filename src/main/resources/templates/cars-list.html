@@ -74,9 +74,9 @@
     <p th:text="${error}"></p>
   </div>
 
-  <div class="car-grid">
-    <div class="car-card" th:each="c : ${cars}">
-      <h2 th:text="${c.brand} + ' ' + ${c.carModel}"></h2>
+  <div class="car-grid" >
+    <div class="car-card"  th:each="c : ${cars}">
+      <h2  th:text="${c.brand} + ' ' + ${c.carModel}"></h2>
       <p><strong>Body Type:</strong> <span th:text="${c.bodyType}"></span></p>
       <p><strong>Year:</strong> <span th:text="${c.year}"></span></p>
       <p><strong>Price:</strong> $<span th:text="${c.price}"></span></p>
@@ -85,6 +85,7 @@
 
       <div class="card-actions">
         <a th:href="@{'/Cars/edit/' + ${c.id}}"  sec:authorize="hasRole('ADMIN')" class="btn">Edit</a>
+        <a th:href="@{'/Cars/car/' + ${c.id}}" class="btn">View</a>
         <form th:action="@{'/Cars/delete/' + ${c.id}}" method="post" class="inline">
           <button type="submit" sec:authorize="hasRole('ADMIN')" class="btn">Delete</button>
         </form>

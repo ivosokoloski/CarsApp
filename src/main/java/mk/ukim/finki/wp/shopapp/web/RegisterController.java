@@ -1,10 +1,10 @@
 package mk.ukim.finki.wp.shopapp.web;
 
 import mk.ukim.finki.wp.shopapp.model.enums.Role;
-import mk.ukim.finki.wp.shopapp.service.InvalidArgumentsException;
-import mk.ukim.finki.wp.shopapp.service.PasswordsDoNotMatchException;
+import mk.ukim.finki.wp.shopapp.service.exceptions.InvalidArgumentsException;
+import mk.ukim.finki.wp.shopapp.service.exceptions.PasswordsDoNotMatchException;
 import mk.ukim.finki.wp.shopapp.service.UserService;
-import mk.ukim.finki.wp.shopapp.service.UsernameAlreadyExistsException;
+import mk.ukim.finki.wp.shopapp.service.exceptions.UsernameAlreadyExistsException;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;

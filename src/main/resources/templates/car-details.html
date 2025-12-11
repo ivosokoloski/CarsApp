@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Car Details</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
+          integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef1f7;
+            margin: 0;
+            padding: 0;
+        }
+
+        .page-wrapper {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            padding-top: 40px;
+        }
+
+        .car-card {
+            background: white;
+            width: 90%;
+            max-width: 700px;
+            border-radius: 20px;
+            box-shadow: 0 6px 25px rgba(0,0,0,0.12);
+            padding: 35px;
+        }
+
+        .car-title {
+            font-size: 32px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .car-info {
+            margin-top: 25px;
+        }
+
+        .car-info p {
+            font-size: 19px;
+            margin: 10px 0;
+            color: #444;
+        }
+
+        .car-info strong {
+            color: #222;
+        }
+
+        .image-box {
+            width: 100%;
+            height: 280px;
+
+            border-radius: 14px;
+            margin-bottom: 25px;
+            background-size: cover;
+        }
+
+        .card-actions {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .btn {
+            padding: 12px 22px;
+            background: #4a6cf7;
+            color: white;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 15px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #3b59d4;
+        }
+
+        .btn-like {
+            background: #ff4081;
+        }
+
+        .btn-like:hover {
+            background: #d8346d;
+        }
+
+        .btn-delete {
+            background: #e65050;
+        }
+
+        .btn-delete:hover {
+            background: #cc3e3e;
+        }
+    </style>
+</head>
+
+<body>
+<header th:replace="fragments/header"></header>
+
+<div class="page-wrapper">
+    <div class="car-card">
+
+        <div class="car-title" th:text="${car.brand} + ' ' + ${car.carModel}"></div>
+
+        <div class="car-info">
+            <p><strong>Brand:</strong> <span th:text="${car.brand}"></span></p>
+            <p><strong>Model:</strong> <span th:text="${car.carModel}"></span></p>
+            <p><strong>Body Type:</strong> <span th:text="${car.bodyType}"></span></p>
+            <p><strong>Year:</strong> <span th:text="${car.year}"></span></p>
+            <p><strong>Price:</strong> $<span th:text="${car.price}"></span></p>
+            <p th:if="${car.user != null}">
+                <strong>Added by:</strong> <span th:text="${car.user.username}"></span>
+            </p>
+            <p th:if="${car.user == null}">
+                <strong>User:</strong> No user
+            </p>
+        </div>
+
+        <div class="card-actions">
+            <form th:action="@{'/liked-cars/add-likedCar/' + ${car.id}}" method="post" style="display:inline;">
+                <button type="submit" class="btn btn-like">❤ Like</button>
+            </form>
+        </div>
+
+    </div>
+</div>
+<header th:replace="fragments/footer"></header>
+
+</body>
+</html>
