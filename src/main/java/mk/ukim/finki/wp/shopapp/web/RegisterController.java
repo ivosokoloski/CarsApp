@@ -45,7 +45,7 @@ public class RegisterController {
     @PostMapping
     public String register(
             @RequestParam String name,
-            @RequestParam String surname,
+            @RequestParam String PhoneNumber,
             @RequestParam String username,
             @RequestParam String password,
             @RequestParam String repeatPassword,
@@ -54,7 +54,7 @@ public class RegisterController {
 
         try {
             // Креирај user но НЕ го активирај
-            User user = userService.register(email, username, password, repeatPassword, name, surname, Role.ROLE_USER);
+            User user = userService.register(email, username, password, repeatPassword, name, PhoneNumber, Role.ROLE_USER);
             user.setEnabled(false);
 
             // Генерирај OTP и зачувај

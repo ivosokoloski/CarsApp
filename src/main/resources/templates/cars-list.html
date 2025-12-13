@@ -82,7 +82,7 @@
       <p><strong>Body Type:</strong> <span th:text="${c.bodyType}"></span></p>
       <p><strong>Year:</strong> <span th:text="${c.year}"></span></p>
       <p><strong>Price:</strong> $<span th:text="${c.price}"></span></p>
-      <p th:if="${c.user != null}" th:text="'Added by: ' + ${c.user.username}"></p>
+      <p th:if="${c.user != null}" th:text="'Added by: ' + ${c.user.username} +' ' +${c.user.phoneNumber} "></p>
       <p th:if="${c.user == null}">No user</p>
 
       <div class="card-actions">

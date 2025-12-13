@@ -23,7 +23,7 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public User register( String email,String username, String password, String repeatPassword, String name, String surname, Role role) throws InvalidArgumentsException, PasswordsDoNotMatchException, UsernameAlreadyExistsException {
+    public User register( String email,String username, String password, String repeatPassword, String name, String phoneNumber, Role role) throws InvalidArgumentsException, PasswordsDoNotMatchException, UsernameAlreadyExistsException {
         if (username == null || password == null || username.isEmpty() || password.isEmpty()) {
             throw new InvalidArgumentsException();
         }
@@ -41,7 +41,7 @@ public class UserServiceImpl implements UserService {
         user.setUsername(username);
         user.setPassword(passwordEncoder.encode(password));
         user.setName(name);
-        user.setSurname(surname);
+        user.setPhoneNumber(phoneNumber);
         user.setRole(role);
         user.setEnabled(false);        // по default неактивен
         return userRepository.save(user);
