@@ -85,7 +85,8 @@
     <table>
       <thead>
       <tr>
-        <th>Make</th>
+        <th>Brand</th>
+        <th></th>
         <th>Model</th>
         <th>Year</th>
         <th>Price</th>
@@ -95,6 +96,7 @@
       <tbody>
       <tr th:each="car : ${cars}">
         <td th:text="${car.brand}"></td>
+        <td th:src="${car.imageUrl}" alt="Car Image"></td>
         <td th:text="${car.carModel}"></td>
         <td th:text="${car.year}"></td>
         <td th:text="${car.price} + ' €'"></td>

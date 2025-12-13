@@ -109,13 +109,14 @@
     <div class="car-card">
 
         <div class="car-title" th:text="${car.brand} + ' ' + ${car.carModel}"></div>
-
+        <img th:src="${car.imageUrl}" alt="Car Image" style="width:100%; height:auto; border-radius:8px; margin-bottom:10px;"/>
         <div class="car-info">
             <p><strong>Brand:</strong> <span th:text="${car.brand}"></span></p>
             <p><strong>Model:</strong> <span th:text="${car.carModel}"></span></p>
             <p><strong>Body Type:</strong> <span th:text="${car.bodyType}"></span></p>
             <p><strong>Year:</strong> <span th:text="${car.year}"></span></p>
             <p><strong>Price:</strong> $<span th:text="${car.price}"></span></p>
+            <p><strong>Description:</strong><span th:text="${car.description}"></span></p>
             <p th:if="${car.user != null}">
                 <strong>Added by:</strong> <span th:text="${car.user.username}"></span>
             </p>
