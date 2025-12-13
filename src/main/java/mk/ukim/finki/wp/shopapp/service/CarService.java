@@ -16,9 +16,9 @@ public interface CarService {
 
     Car findById(Long id);
 
-    Car create(String brand, String model, String bodyType, String year, Double price);
+    Car create(String brand, String model, String bodyType, String year, Double price, String description, String imageUrl);
 
-    Car update(Long id, String brand, String model, String bodyType, String year, Double price);
+    Car update(Long id, String brand, String model, String bodyType, String year, Double price, String description, String imageUrl);
 
     void delete(Long id);
 

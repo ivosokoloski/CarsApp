@@ -64,13 +64,13 @@ public class CarServiceImpl implements CarService {
     }
 
     @Override
-    public Car create(String brand, String model, String bodyType, String year, Double price) {
+    public Car create(String brand, String model, String bodyType, String year, Double price, String description, String imageUrl) {
         Car car = new Car(brand, model, bodyType, year, price);
         return carRepository.save(car);
     }
 
     @Override
-    public Car update(Long id, String brand, String model, String bodyType, String year, Double price) {
+    public Car update(Long id, String brand, String model, String bodyType, String year, Double price, String description, String imageUrl) {
         Car car = findById(id);
 
         car.setBrand(brand);

@@ -86,6 +86,8 @@ public class CarController {
                           @RequestParam("modelName") String modelName ,
                           @RequestParam String bodyType,
                           @RequestParam String year,
+                          @RequestParam String description,
+                          @RequestParam String imageUrl,
                           @RequestParam Double price, HttpServletRequest req) {
 
         Car car = new Car();
@@ -96,6 +98,8 @@ public class CarController {
         car.setBodyType(bodyType);
         car.setYear(year);
         car.setPrice(price);
+        car.setDescription(description);
+        car.setImageUrl(imageUrl);
         car.setUser(user);
         carRepository.save(car);
         user.addCar(car);
@@ -119,6 +123,8 @@ public class CarController {
                             @RequestParam("modelName") String modelName,
                             @RequestParam String bodyType,
                             @RequestParam String year,
+                            @RequestParam String description,
+                            @RequestParam String imageUrl,
                             @RequestParam Double price) {
 
         Car car = carRepository.findById(id).orElseThrow(() ->
@@ -127,6 +133,8 @@ public class CarController {
         car.setBrand(brand);
         car.setCarModel(modelName);
         car.setBodyType(bodyType);
+        car.setDescription(description);
+        car.setImageUrl(imageUrl);
         car.setYear(year);
         car.setPrice(price);
 

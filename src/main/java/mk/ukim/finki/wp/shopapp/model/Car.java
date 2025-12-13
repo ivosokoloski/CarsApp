@@ -21,14 +21,19 @@ public class Car {
     private Long id;
     @ManyToOne
     private User user;
+    @Column(length = 2000)
+    private String description;
 
-    public Car(String brand, String carModel, String bodyType, Double price, String year) {
+    private String imageUrl;
+
+    public Car(String brand, String carModel, String bodyType, double price, String year, String description, String imageUrl) {
         this.brand = brand;
         this.carModel = carModel;
         this.bodyType = bodyType;
         this.price = price;
-
         this.year = year;
+        this.description = description;
+        this.imageUrl = imageUrl;
     }
 
     public Car(String brand, String model, String bodyType, String year, Double price) {
@@ -37,6 +42,22 @@ public class Car {
 
     public Car() {
 
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public void setImageUrl(String imageUrl) {
+        this.imageUrl = imageUrl;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public String getImageUrl() {
+        return imageUrl;
     }
 
     public void setBrand(String brand) {

@@ -77,6 +77,8 @@
   <div class="car-grid" >
     <div class="car-card"  th:each="c : ${cars}">
       <h2  th:text="${c.brand} + ' ' + ${c.carModel}"></h2>
+      <img th:src="${c.imageUrl}" alt="Car Image" style="width:100%; height:auto; border-radius:8px; margin-bottom:10px;"/>
+      <p th:text="${c.description}"></p>
       <p><strong>Body Type:</strong> <span th:text="${c.bodyType}"></span></p>
       <p><strong>Year:</strong> <span th:text="${c.year}"></span></p>
       <p><strong>Price:</strong> $<span th:text="${c.price}"></span></p>

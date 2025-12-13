@@ -67,6 +67,14 @@
       <label>Price (€)</label>
       <input type="number" name="price" step="0.01" required th:value="${car.price}">
     </div>
+    <div class="form-group">
+      <label for="description">Description:</label>
+      <textarea name="description" id="description" rows="5" placeholder="Enter car description"></textarea>
+    </div>
+    <div class="form-group">
+      <label for="imageUrl">Image URL:</label>
+      <input type="text" name="imageUrl" id="imageUrl" placeholder="Enter image URL">
+    </div>
 
     <button type="submit">Save Changes</button>
     <a href="/Cars">Back to list</a>
