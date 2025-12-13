@@ -18,6 +18,59 @@
     .btn { padding: 8px 12px; background: #4a6cf7; color: white; border-radius: 8px; border: none; cursor: pointer; text-align: center; font-weight: bold; }
     .btn:hover { background: #3b59d4; }
     form.inline { display: inline; }
+    .filter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 10px;
+      background: #ffffff;
+      padding: 15px;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    #toggleFilterBtn {
+      background-color: #4a6cf7;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 10px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    #toggleFilterBtn:hover {
+      background-color: #3b59d4;
+    }
+
+    /* Sticky Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: white;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+      height: 70px; /* Reduced height when not scrolled */
+
+    }
+    .navbar{
+      height: 100%;
+    }
+    /* Header on scroll - reduced opacity */
+    .scrolled {
+      opacity: 0.5;
+    }
+
+    /* Header on hover - restore opacity and size */
+    header:hover {
+      opacity: 1;
+    }
+
   </style>
 </head>
 <body>
@@ -25,50 +78,55 @@
 
 <div class="container">
 
-  <h1>Cars List</h1>
+  <h1>Cars</h1>
 
-  <!-- Add Car Button -->
-  <a href="/Cars/add" class="btn" style="margin-bottom:20px; display:inline-block;">Add Car</a>
 
-  <!-- Filter Form -->
   <div class="filter">
-    <form th:action="@{/Cars}" method="get">
+    <button type="button" class="btn" id="toggleFilterBtn">Filter By</button>
 
-      <!-- Brand -->
-      <label for="brand">Brand:</label>
-      <select name="brand" id="brand">
-        <option value="" th:selected="${selectedBrand == null}">ALL</option>
-        <option th:each="b : ${brands}" th:value="${b}" th:text="${b}" th:selected="${b == selectedBrand}"></option>
-      </select>
+    <form id="filterForm" th:action="@{/Cars}" method="get" class="filter-grid hidden">
+      <div class="filter-item">
+        <label for="brand">Brand:</label>
+        <select name="brand" id="brand">
+          <option value="" th:selected="${selectedBrand == null}">ALL</option>
+          <option th:each="b : ${brands}" th:value="${b}" th:text="${b}" th:selected="${b == selectedBrand}"></option>
+        </select>
+      </div>
 
-      <!-- Model -->
-      <label for="carModel">Model:</label>
-      <select name="carModel" id="carModel">
-        <option value="" th:selected="${selectedModel == null}">ALL</option>
-        <option th:each="m : ${models}" th:value="${m}" th:text="${m}" th:selected="${m == selectedModel}"></option>
-      </select>
+      <div class="filter-item">
+        <label for="carModel">Model:</label>
+        <select name="carModel" id="carModel">
+          <option value="" th:selected="${selectedModel == null}">ALL</option>
+          <option th:each="m : ${models}" th:value="${m}" th:text="${m}" th:selected="${m == selectedModel}"></option>
+        </select>
+      </div>
 
-      <!-- Body Type -->
-      <label for="bodyType">Body Type:</label>
-      <select name="bodyType" id="bodyType">
-        <option value="" th:selected="${selectedBodyType == null}">ALL</option>
-        <option th:each="b : ${bodyTypes}" th:value="${b}" th:text="${b}" th:selected="${b == selectedBodyType}"></option>
-      </select>
+      <div class="filter-item">
+        <label for="bodyType">Body Type:</label>
+        <select name="bodyType" id="bodyType">
+          <option value="" th:selected="${selectedBodyType == null}">ALL</option>
+          <option th:each="b : ${bodyTypes}" th:value="${b}" th:text="${b}" th:selected="${b == selectedBodyType}"></option>
+        </select>
+      </div>
 
-      <!-- Year -->
-      <label for="year">Year:</label>
-      <select name="year" id="year">
-        <option value="" th:selected="${selectedYear == null}">ALL</option>
-        <option th:each="y : ${years}" th:value="${y}" th:text="${y}" th:selected="${y == selectedYear}"></option>
-      </select>
+      <div class="filter-item">
+        <label for="year">Year:</label>
+        <select name="year" id="year">
+          <option value="" th:selected="${selectedYear == null}">ALL</option>
+          <option th:each="y : ${years}" th:value="${y}" th:text="${y}" th:selected="${y == selectedYear}"></option>
+        </select>
+      </div>
 
-      <!-- Price -->
-      <label for="price">Max Price:</label>
-      <input type="number" name="price" id="price" step="0.01" th:value="${selectedPrice}"/>
-      <button type="submit" class="btn">Filter</button>
+      <div class="filter-item">
+        <label for="price">Max Price:</label>
+        <input type="number" name="price" id="price" step="0.01" th:value="${selectedPrice}"/>
+      </div>
+
+      <div class="filter-item" style="align-self:end;">
+        <button type="submit" class="btn">Filter</button>
+      </div>
     </form>
   </div>
-
   <!-- Error Message -->
   <div th:if="${error}" style="color:red;">
     <p th:text="${error}"></p>
@@ -102,5 +160,22 @@
 </div>
 <footer th:replace="fragments/footer"></footer>
 
+<script>
+  // Detect scroll to toggle class for shrinking header
+  window.addEventListener("scroll", function() {
+    let header = document.querySelector("header");
+    if (window.scrollY > 50) {
+      header.classList.add("scrolled");
+    } else {
+      header.classList.remove("scrolled");
+    }
+  });
+
+  // Toggle filter visibility
+  document.getElementById("toggleFilterBtn").addEventListener("click", function() {
+    let filterForm = document.getElementById("filterForm");
+    filterForm.classList.toggle("hidden");
+  });
+</script>
 </body>
 </html>
