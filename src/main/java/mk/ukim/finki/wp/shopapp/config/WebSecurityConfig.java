@@ -25,9 +25,12 @@ import org.springframework.security.web.SecurityFilterChain;
 public class WebSecurityConfig {
     private final PasswordEncoder passwordEncoder;
     private final CustomUsernamePasswordAuthenticationProvider authProvider;
-    public WebSecurityConfig( PasswordEncoder passwordEncoder, CustomUsernamePasswordAuthenticationProvider authProvider) {
+    private final OtpAuthenticationSuccessHandler otpAuthSuccessHandler;
+
+    public WebSecurityConfig(PasswordEncoder passwordEncoder, CustomUsernamePasswordAuthenticationProvider authProvider, OtpAuthenticationSuccessHandler otpAuthSuccessHandler) {
         this.authProvider = authProvider;
         this.passwordEncoder = passwordEncoder;
+        this.otpAuthSuccessHandler = otpAuthSuccessHandler;
     }
 
     @Bean
@@ -39,7 +42,7 @@ public class WebSecurityConfig {
                         .frameOptions(HeadersConfigurer.FrameOptionsConfig::sameOrigin)
                 )
                 .authorizeHttpRequests((requests) -> requests
-                        .requestMatchers("/", "/home", "/assets/**", "/register","/Cars","/Cars/car/**")
+                        .requestMatchers("/", "/home", "/assets/**", "/register","/verify-otp","/Cars","/Cars/car/**")
                         .permitAll()
                         .requestMatchers("/admin/**").hasRole("ADMIN")
                         .anyRequest()
@@ -47,9 +50,10 @@ public class WebSecurityConfig {
                 )
                 .formLogin((form) -> form
                         .loginPage("/login")
+                        .successHandler(otpAuthSuccessHandler) // само success handler
                         .permitAll()
                         .failureUrl("/login?error=BadCredentials")
-                        .defaultSuccessUrl("/Cars", true)
+
                 )
                 .logout((logout) -> logout
                         .logoutUrl("/logout")
