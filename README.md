@@ -1,59 +1,59 @@
 # Cars App
 
-**Cars App** е **Spring Boot mini апликација** наменета за практикување и зацврстување на основните и почетни концепти на Spring Boot, со посебен фокус на **MVC архитектурата**.
+**Cars App** is a **Spring Boot mini application** intended for practicing and strengthening the fundamental and beginner concepts of Spring Boot, with a special focus on the **MVC architecture**.
 
-## 📌 Опис
+## 📌 Description
 
-Апликацијата претставува едноставна **demo платформа за внесување автомобили и нивно рекламирање за продажба**.  
-Целта на проектот не е комерцијална употреба, туку **учење преку практична имплементација** на клучни Spring Boot технологии и концепти.
+The application represents a simple **demo platform for adding cars and advertising them for sale**.  
+The purpose of the project is not commercial use, but **learning through practical implementation** of key Spring Boot technologies and concepts.
 
-Проектот е развиен како вежба за:
-- разбирање на MVC моделот
-- работа со база на податоци
-- имплементација на безбедност
-- основи на автентикација и авторизација
-- интеграција на e-mail верификација
+The project is developed as an exercise for:
+- understanding the MVC model
+- working with a database
+- implementing security
+- basics of authentication and authorization
+- integration of e-mail verification
 
-## 🧱 Архитектура
+## 🧱 Architecture
 
-Апликацијата е изградена според **MVC (Model–View–Controller)** архитектонскиот модел:
+The application is built according to the **MVC (Model–View–Controller)** architectural pattern:
 
-- **Model** – ентитети и бизнис логика
-- **View** – приказ на податоците (HTML/Thymeleaf)
-- **Controller** – обработка на HTTP барања и комуникација помеѓу моделот и приказот
+- **Model** – entities and business logic
+- **View** – presentation of data (HTML/Thymeleaf)
+- **Controller** – handling HTTP requests and communication between the model and the view
 
-Овој пристап овозможува јасна поделба на одговорности и подобра организација на кодот.
+This approach enables clear separation of responsibilities and better code organization.
 
-## ⚙️ Функционалности
+## ⚙️ Functionalities
 
-- Внесување автомобили
-- Приказ на огласи за автомобили за продажба
-- Корисничка регистрација и најава
-- Верификација на e-mail адреса преку испраќање e-mail пораки
-- Контрола на пристап до функционалностите според улоги
+- Adding cars
+- Displaying car sale listings
+- User registration and login
+- E-mail address verification by sending e-mail messages
+- Access control to functionalities based on roles
 
-## 🔐 Безбедност (Spring Security)
+## 🔐 Security (Spring Security)
 
-Во апликацијата е интегриран **Spring Security**, со што се имплементирани:
+The application integrates **Spring Security**, through which the following are implemented:
 
-- **Автентикација**
-  - Најава на корисници
-  - Проверка на кориснички креденцијали
+- **Authentication**
+  - User login
+  - Verification of user credentials
 
-- **Авторизација**
-  - Ограничување на пристап до одредени функционалности
-  - Различни нивоа на пристап (пр. само најавени корисници можат да додаваат огласи)
-  - Заштита на endpoints според улога или статус на корисник
+- **Authorization**
+  - Restricting access to certain functionalities
+  - Different access levels (e.g. only logged-in users can add listings)
+  - Protection of endpoints based on role or user status
 
-Овој пристап овозможува основна, но реална безбедносна конфигурација како во вистински Spring апликации.
+This approach enables a basic, but realistic security configuration as in real Spring applications.
 
-## 🗄 База на податоци
+## 🗄 Database
 
 - **PostgreSQL**
-- Перзистирање на корисници и огласи
-- Поврзување преку **Spring Data JPA**
+- Persistence of users and listings
+- Connection via **Spring Data JPA**
 
-## 🛠 Користени технологии
+## 🛠 Technologies Used
 
 - Java
 - Spring Boot
@@ -64,15 +64,15 @@
 - Thymeleaf
 - JavaMail / Email Service
 
-## 🎯 Цел на проектот
+## 🎯 Project Goal
 
-Целта на овој проект е:
-- Вежбање на **MVC концептот**
-- Стекнување основни знаења од **Spring Boot**
-- Практична примена на **автентикација и авторизација**
-- Работа со база на податоци во реална апликација
-- Подготовка за посложени Spring Boot проекти
+The goal of this project is:
+- Practicing the **MVC concept**
+- Gaining fundamental knowledge of **Spring Boot**
+- Practical implementation of **authentication and authorization**
+- Working with a database in a real application
+- Preparation for more complex Spring Boot projects
 
 ---
 
-📌 *Проектот е едукативна demo апликација наменета за учење и практикување на основните концепти на Spring Boot и MVC архитектурата.*
+📌 *The project is an educational demo application intended for learning and practicing the fundamental concepts of Spring Boot and the MVC architecture.*
