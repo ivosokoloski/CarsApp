@@ -1,23 +1,15 @@
 package mk.ukim.finki.wp.shopapp.service;
 
-import org.springframework.mail.SimpleMailMessage;
-import org.springframework.mail.javamail.JavaMailSender;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 @Service
 public class EmailService {
 
-    private final JavaMailSender mailSender;
+    private static final Logger log = LoggerFactory.getLogger(EmailService.class);
 
-    public EmailService(JavaMailSender mailSender) {
-        this.mailSender = mailSender;
-    }
     public void sendOtpMail(String to, String otp) {
-        SimpleMailMessage message = new SimpleMailMessage();
-        message.setFrom("ivosokoloski4@gmail.com");
-        message.setTo(to);
-        message.setSubject("OTP Verification");
-        message.setText("Вашиот код е: " + otp);
-        mailSender.send(message);
+        log.info("[DEMO режим] Не се праќа е-пошта. OTP кодот за {} е: {}", to, otp);
     }
 }

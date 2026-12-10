@@ -12,7 +12,7 @@ The project is developed as an exercise for:
 - working with a database
 - implementing security
 - basics of authentication and authorization
-- integration of e-mail verification
+- OTP verification (demo mode)
 
 ## 🧱 Architecture
 
@@ -29,7 +29,7 @@ This approach enables clear separation of responsibilities and better code organ
 - Adding cars
 - Displaying car sale listings
 - User registration and login
-- E-mail address verification by sending e-mail messages
+- Account verification with a one-time (OTP) code
 - Access control to functionalities based on roles
 
 ## 🔐 Security (Spring Security)
@@ -47,6 +47,12 @@ The application integrates **Spring Security**, through which the following are 
 
 This approach enables a basic, but realistic security configuration as in real Spring applications.
 
+## OTP in demo mode
+
+The application does not send e-mail. In demo mode the OTP code appears in the **console** (application log), on a line marked `[DEMO режим]`.
+
+The database password is read from the `DB_PASSWORD` environment variable, which must be set before starting the application.
+
 ## 🗄 Database
 
 - **PostgreSQL**
@@ -62,7 +68,6 @@ This approach enables a basic, but realistic security configuration as in real S
 - Spring Data JPA
 - PostgreSQL
 - Thymeleaf
-- JavaMail / Email Service
 
 ## 🎯 Project Goal
 
